@@ -2,6 +2,8 @@ from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from models import Base
+from database import engine
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -28,3 +30,20 @@ def home():
 def analyze(data: UserAnswer):
     print(data.answers)
     return {"received": data.answers}
+#for Entering the Data base we use Base
+#for normal validation we Use Pydantic models
+Base.metadata.create_all(bind=engine)
+@app.post("/analyze")
+def analyze(data:UserAnswer):
+    db=SessionLocal()
+question=question(answers=data.answers)
+db.add(question)
+db.commit()
+db.refresh(question)
+db.close()
+return{
+    "message":"Saved",
+    "id":question.id
+}
+
+
