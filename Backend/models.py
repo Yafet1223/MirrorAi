@@ -6,4 +6,3 @@ class Question(Base):
     __tablename__="question"
     id = Column(Integer, primary_key=True, index=True)
     answers=Column(JSON)
-    

@@ -1,10 +1,13 @@
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from models import Base
-from database import engine
 from pydantic import BaseModel
+from sqlalchemy.exc import SQLAlchemyError
+
+from database import SessionLocal, engine
+from models import Base, Question
+
 
 app = FastAPI()
 
@@ -15,6 +18,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+Base.metadata.create_all(bind=engine)
 
 
 class UserAnswer(BaseModel):
@@ -28,22 +33,21 @@ def home():
 
 @app.post("/analyze")
 def analyze(data: UserAnswer):
-    print(data.answers)
-    return {"received": data.answers}
-#for Entering the Data base we use Base
-#for normal validation we Use Pydantic models
-Base.metadata.create_all(bind=engine)
-@app.post("/analyze")
-def analyze(data:UserAnswer):
-    db=SessionLocal()
-question=question(answers=data.answers)
-db.add(question)
-db.commit()
-db.refresh(question)
-db.close()
-return{
-    "message":"Saved",
-    "id":question.id
-}
+    db = None
+    try:
+        db = SessionLocal()
+        question = Question(answers=data.answers)
+        db.add(question)
+        db.commit()
+        db.refresh(question)
+        return {"message": "Saved", "id": question.id}
+    except SQLAlchemyError as exc:
+        if db is not None:
+            db.rollback()
+        raise HTTPException(status_code=500, detail=str(exc))
+    finally:
+        if db is not None:
+            db.close()
+
 
 
