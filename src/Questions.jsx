@@ -1,143 +1,64 @@
 
 const questions = [
   {
-    id: 1,
-    question: "When you have free time, what do you prefer?",
+    id: "focusArea",
+    question: "What's the main thing you're trying to get better at right now?",
+    type: "radio-with-other",
     options: [
-      "Spending time with people",
-      "Spending time alone",
-      "A mix of both"
+      "Career/work",
+      "Health & fitness",
+      "Learning a skill",
+      "Personal project",
+      "Life admin/organization",
+      "Other"
     ]
   },
   {
-    id: 2,
-    question: "When making an important decision, what guides you most?",
+    id: "typicalWeek",
+    question: "What does a typical week look like for you?",
+    type: "textarea",
+    placeholder: "Describe your work/school hours, fixed commitments, or days that are busier than others..."
+  },
+  {
+    id: "timeCommitment",
+    question: "Realistically, how much time can you give this per day or week?",
+    type: "text",
+    placeholder: "e.g., 30 min/day, 2 hrs on weekends, varies..."
+  },
+  {
+    id: "focusTime",
+    question: "When do you usually feel most focused?",
+    type: "radio",
     options: [
-      "Logic and facts",
-      "Feelings and intuition",
-      "A balance of both"
+      "Mornings",
+      "Afternoons",
+      "Evenings",
+      "It changes a lot"
     ]
   },
   {
-    id: 3,
-    question: "When starting a new project, what is your approach?",
-    options: [
-      "Create a detailed plan first",
-      "Start immediately and figure things out",
-      "Make a basic plan and adjust along the way"
-    ]
+    id: "obstacles",
+    question: "What's gotten in the way of this before?",
+    type: "textarea",
+    placeholder: "Share what usually derails you or blocks your progress (e.g., procrastination, energy levels)..."
   },
   {
-    id: 4,
-    question: "When you face a difficult challenge, what do you usually do?",
-    options: [
-      "Keep trying until I solve it",
-      "Ask others for help",
-      "Take a break and come back later"
-    ]
+    id: "deadlines",
+    question: "Do you have any deadlines or milestones already on the calendar for this?",
+    type: "text",
+    placeholder: "e.g., A specific date, or 'no rush'..."
   },
   {
-    id: 5,
-    question: "Which describes your working style best?",
+    id: "aiPushPreference",
+    question: "How do you want the AI to push you?",
+    type: "radio",
     options: [
-      "I like structure and organization",
-      "I prefer flexibility and freedom",
-      "I balance structure and flexibility"
-    ]
-  },
-  {
-    id: 6,
-    question: "What motivates you the most?",
-    options: [
-      "Achievement and success",
-      "Helping and impacting others",
-      "Learning and personal growth",
-      "Financial freedom"
-    ]
-  },
-  {
-    id: 7,
-    question: "How comfortable are you with taking risks?",
-    options: [
-      "I enjoy taking risks",
-      "I take calculated risks",
-      "I prefer safer choices"
-    ]
-  },
-  {
-    id: 8,
-    question: "In a group discussion, you usually:",
-    options: [
-      "Lead the conversation",
-      "Share ideas when needed",
-      "Listen and observe more"
-    ]
-  },
-  {
-    id: 9,
-    question: "How do you react when someone criticizes you?",
-    options: [
-      "I use it to improve myself",
-      "I feel affected but learn from it",
-      "I take it personally"
-    ]
-  },
-  {
-    id: 10,
-    question: "What matters most when choosing a career?",
-    options: [
-      "Following my passion",
-      "Having stability and security",
-      "Making a high income",
-      "Creating an impact"
-    ]
-  },
-  {
-    id: 11,
-    question: "How do you prefer to learn new things?",
-    options: [
-      "Reading and researching",
-      "Practicing and building things",
-      "Learning from other people"
-    ]
-  },
-  {
-    id: 12,
-    question: "How often do you complete tasks you start?",
-    options: [
-      "Almost always",
-      "Most of the time",
-      "Sometimes",
-      "Rarely"
-    ]
-  },
-  {
-    id: 13,
-    question: "Which describes your thinking style?",
-    options: [
-      "I focus on future possibilities and ideas",
-      "I focus on current facts and details",
-      "I balance ideas and reality"
-    ]
-  },
-  {
-    id: 14,
-    question: "Which value is most important to you?",
-    options: [
-      "Integrity and honesty",
-      "Success and achievement",
-      "Freedom and independence",
-      "Compassion and helping others"
-    ]
-  },
-  {
-    id: 15,
-    question: "How would your close friends describe you?",
-    options: [
-      "Analytical and logical",
-      "Creative and imaginative",
-      "Reliable and responsible",
-      "Caring and supportive"
+      "Gentle nudges",
+      "Direct accountability",
+      "Mostly hands-off unless I ask"
     ]
   }
 ];
+
+export { questions };
+
